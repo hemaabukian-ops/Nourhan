@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نورهان عطية - كلمات حب وغرام</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #1a0f0f 0%, #2d1a1a 100%);
+            min-height: 100vh;
+            color: #fff;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* خلفية متحركة بنجوم وقلوب */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.3);
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* شريط العنوان */
+        .header {
+            text-align: center;
+            padding: 50px 0 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 30px 30px 0 0;
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            border-bottom: 3px solid #ff69b4;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .header h1 {
+            font-size: 4em;
+            font-family: 'Amiri', serif;
+            color: #ffb6c1;
+            text-shadow: 0 0 20px #ff69b4, 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px #ff69b4, 2px 2px 4px black; }
+            50% { text-shadow: 0 0 40px #ff1493, 4px 4px 8px black; }
+        }
+
+        .header h2 {
+            font-size: 2em;
+            color: #ffd700;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .header i {
+            color: #ff69b4;
+            font-size: 2em;
+            margin: 10px;
+            animation: beat 1.5s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        /* بطاقات الحب */
+        .love-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .love-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 105, 180, 0.5);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,105,180,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            transform: rotate(30deg);
+        }
+
+        .love-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff1493;
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.3);
+        }
+
+        .love-card:hover::before {
+            opacity: 1;
+        }
+
+        .love-icon {
+            font-size: 3em;
+            color: #ff69b4;
+            margin-bottom: 20px;
+        }
+
+        .love-card h3 {
+            font-size: 2em;
+            color: #ffb6c1;
+            margin-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+
+        .love-text {
+            font-size: 1.2em;
+            color: #fff;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            position: relative;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            min-height: 120px;
+        }
+
+        .love-text i {
+            color: #ff69b4;
+            font-size: 1.5em;
+            margin: 0 5px;
+        }
+
+        .name-highlight {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.3em;
+            text-shadow: 0 0 10px #ff69b4;
+            display: inline-block;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px #ff69b4; }
+            50% { opacity: 0.8; text-shadow: 0 0 20px #ff1493, 0 0 40px gold; }
+        }
+
+        /* قسم خاص بالاسم */
+        .name-section {
+            background: linear-gradient(45deg, rgba(255,105,180,0.2), rgba(255,20,147,0.2));
+            border-radius: 50px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+            border: 3px dashed #ff69b4;
+            position: relative;
+        }
+
+        .glowing-name {
+            font-size: 5em;
+            font-family: 'Amiri', serif;
+            color: #fff;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493, 0 0 30px #ff69b4, 0 0 40px #ff1493;
+            animation: glowPulse 2s infinite;
+            display: inline-block;
+            padding: 20px 40px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 60px;
+            letter-spacing: 4px;
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493; }
+            50% { text-shadow: 0 0 40px #ff1493, 0 0 80px #ff69b4; }
+            100% { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493; }
+        }
+
+        /* عدّاد الحب */
+        .love-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+
+        .counter-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 30px;
+            min-width: 200px;
+            border: 2px solid #ff69b4;
+        }
+
+        .counter-number {
+            font-size: 3.5em;
+            font-weight: bold;
+            color: #ff69b4;
+            line-height: 1;
+        }
+
+        .counter-label {
+            font-size: 1.2em;
+            color: #ffd700;
+        }
+
+        /* تذييل رومانسي */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 2px solid #ff69b4;
+            font-size: 1.2em;
+            color: #ffb6c1;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 30px 30px;
+        }
+
+        .footer i {
+            color: #ff1493;
+            margin: 0 5px;
+        }
+
+        .signature {
+            font-family: 'Amiri', serif;
+            font-size: 1.5em;
+            margin-top: 15px;
+            color: #ffd700;
+        }
+
+        /* رسالة منبثقة */
+        .popup-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: linear-gradient(135deg, #2d1a1a, #4a2a2a);
+            padding: 40px;
+            border-radius: 50px;
+            border: 4px solid #ff69b4;
+            box-shadow: 0 0 50px rgba(255,105,180,0.5);
+            z-index: 1000;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: popIn 0.5s forwards;
+        }
+
+        @keyframes popIn {
+            to {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .popup-message p {
+            font-size: 1.5em;
+            margin: 20px 0;
+            color: #ffb6c1;
+        }
+
+        .close-popup {
+            background: #ff69b4;
+            border: none;
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .close-popup:hover {
+            background: #ff1493;
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5em; }
+            .glowing-name { font-size: 2.5em; }
+            .counter-item { min-width: 150px; }
+            .love-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <!-- النافذة المنبثقة -->
+    <div class="overlay" id="overlay"></div>
+    <div class="popup-message" id="popup">
+        <i class="fas fa-heart" style="font-size: 4em; color: #ff69b4;"></i>
+        <p>نورهان عطية... أنتِ أجمل ما في الكون</p>
+        <p style="font-size: 1.2em;">💖 كلماتي لا تكفي لوصف حبّي لكِ 💖</p>
+        <button class="close-popup" onclick="closePopup()">أغلق النافذة</button>
+    </div>
+
+    <div class="container">
+        <!-- رأس الموقع -->
+        <div class="header">
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-heart"></i>
+            <i class="fas fa-heart"></i>
+            <h1>نورهان عطية</h1>
+            <h2>ملكة الأحاسيس والرومانسية</h2>
+            <div style="margin-top: 20px;">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+        </div>
+
+        <!-- قسم خاص باسم نورهان -->
+        <div class="name-section">
+            <div class="glowing-name">نورهان عطية</div>
+            <p style="font-size: 1.8em; margin-top: 20px; color: #ffd700;">☆ حبي الأول والأخير ☆</p>
+        </div>
+
+        <!-- بطاقات الحب -->
+        <div class="love-grid">
+            <div class="love-card" onclick="showPopup()">
+                <div class="love-icon"><i class="fas fa-heart"></i></div>
+                <h3>نبض القلب</h3>
+                <div class="love-text">
+                    <i class="fas fa-quote-right"></i> 
+                    <span class="name-highlight">نورهان عطية</span>، أنتِ نبض قلبي ونور عيني، بكِ يكتمل جمال الكون وحروف العشق تتراقص باسمكِ
+                    <i class="fas fa-quote-left"></i>
+                </div>
+            </div>
+
+            <div class="love-card" onclick="showPopup()">
+                <div class="love-icon"><i class="fas fa-moon"></i></div>
+                <h3>قمر الليالي</h3>
+                <div class="love-text">
+                    <i class="fas fa-quote-right"></i>
+                    يا قمراً أضاء سماء عمري، 
+                    <span class="name-highlight">نورهان</span> يا أجمل حكايا العمر، كل ليلة وأنتِ نجمتي التي لا تغيب
+                    <i class="fas fa-quote-left"></i>
+                </div>
+            </div>
+
+            <div class="love-card" onclick="showPopup()">
+                <div class="love-icon"><i class="fas fa-rose"></i></div>
+                <h3>عطر الورد</h3>
+                <div class="love-text">
+                    <i class="fas fa-quote-right"></i>
+                    <span class="name-highlight">نورهان عطية</span>، عطرك يفوح حباً وشذاكِ يملأ الأرجاء، أنتِ أجمل وردة في حديقة عمري
+                    <i class="fas fa-quote-left"></i>
+                </div>
+            </div>
+
+            <div class="love-card" onclick="showPopup()">
+                <div class="love-icon"><i class="fas fa-infinity"></i></div>
+                <h3>حب أبدي</h3>
+                <div class="love-text">
+                    <i class="fas fa-quote-right"></i>
+                    حبكِ يا 
+                    <span class="name-highlight">نورهان</span> ليس مجرد كلمات، بل هو عمر كامل من العشق والحنين، إلى ما لا نهاية
+                    <i class="fas fa-quote-left"></i>
+                </div>
+            </div>
+
+            <div class="love-card" onclick="showPopup()">
+                <div class="love-icon"><i class="fas fa-crown"></i></div>
+                <h3>ملكة الجمال</h3>
+                <div class="love-text">
+                    <i class="fas fa-quote-right"></i>
+                    تتويجكِ يا 
+                    <span class="name-highlight">نورهان عطية</span> ملكة على عرش قلبي، فجمالكِ سباني وأخلاقكِ أسرتني
+                    <i class="fas fa-quote-left"></i>
+                </div>
+            </div>
+
+            <div class="love-card" onclick="showPopup()">
+                <div class="love-icon"><i class="fas fa-feather"></i></div>
+                <h3>شعر العشق</h3>
+                <div class="love-text">
+                    <i class="fas fa-quote-right"></i>
+                    أكتب اسمكِ 
+                    <span class="name-highlight">نورهان</span> على كل ورقة شجر، وعلى زبد البحر، وعلى سطور عمري
+                    <i class="fas fa-quote-left"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- عدّاد الحب -->
+        <div class="love-counter">
+            <div class="counter-item">
+                <div class="counter-number">∞</div>
+                <div class="counter-label">نبضات قلب <i class="fas fa-heart" style="color: #ff69b4;"></i></div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-number">13/4/2025</div>
+                <div class="counter-label">يوم حب <i class="fas fa-calendar-heart" style="color: #ff69b4;"></i></div>
+            </div>
+            <div class="counter-item">
+                <div class="counter-number">24/7</div>
+                <div class="counter-label">تفكير في نورهان <i class="fas fa-clock" style="color: #ff69b4;"></i></div>
+            </div>
+        </div>
+
+        <!-- رسالة حب إضافية -->
+        <div style="text-align: center; padding: 40px; background: rgba(255,105,180,0.1); border-radius: 60px; margin: 30px 0;">
+            <i class="fas fa-heart" style="font-size: 3em; color: #ff69b4; margin: 20px;"></i>
+            <p style="font-size: 2em; font-family: 'Amiri', serif; color: #ffd700;">
+                "نورهان عطية... كلمات الحب تعجز عن وصفكِ"
+            </p>
+            <div style="font-size: 1.5em; margin-top: 20px;">
+                <i class="fas fa-heart" style="color: #ff1493;"></i>
+                <i class="fas fa-heart" style="color: #ff69b4;"></i>
+                <i class="fas fa-heart" style="color: #ff1493;"></i>
+            </div>
+        </div>
+
+        <!-- تذييل الموقع -->
+        <div class="footer">
+            <p>صنع بحب لا نهائي من أجل <span style="color: #ffd700; font-size: 1.3em;">نورهان عطية</span></p>
+            <div style="margin: 15px 0;">
+                <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+            </div>
+            <p class="signature">كل عام وأنتِ حبي الأول والأخير</p>
+            <p style="margin-top: 20px; font-size: 0.9em;">💝 بحبك يا نورهان عطيه
+            تحت اشراف وتصميم ابراهيم عادل جوز نورهان عطيه علي القريدي- حب أبدي 💝</p>
+        </div>
+    </div>
+
+    <script>
+        // إنشاء خلفية القلوب المتحركة
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartCount = 30;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.color = `rgba(255, ${Math.random() * 100 + 105}, 180, ${Math.random() * 0.3 + 0.2})`;
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // إظهار النافذة المنبثقة
+        function showPopup() {
+            document.getElementById('popup').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        // إغلاق النافذة المنبثقة
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+        }
+
+        // إغلاق بالنقر على الخلفية
+        document.getElementById('overlay').addEventListener('click', closePopup);
+
+        // إضافة تأثيرات إضافية
+        window.onload = function() {
+            createHearts();
+            
+            // رسالة ترحيبية بعد 1 ثواني
+            setTimeo!ut(() => {
+                showPopup();
+            }, 3000);
+        };
+
+        // تغيير عنوان الصفحة بشكل ديناميكي (تأثير رومانسي)
+        const titles = ["❤️ نورهان عطية ❤️", "💝 أحبكِ يا نورهان 💝", "✨ ملكة روحي ✨"];
+        let titleIndex = 0;
+        
+        setInterval(() => {
+            document.title = titles[titleIndex];
+            titleIndex = (titleIndex + 1) % titles.length;
+        }, 3000);
+    </script>
+</body>
+  </html>
